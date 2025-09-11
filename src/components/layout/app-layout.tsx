@@ -128,12 +128,10 @@ function NavigationMenu({ items }: { items: NavItem[] }) {
                 <SidebarMenuSub>
                   {item.subItems.map(subItem => (
                      <SidebarMenuSubItem key={subItem.label}>
-                       <Link href={subItem.href}>
-                         <SidebarMenuSubButton asChild isActive={pathname === subItem.href}>
-                           <a>
+                       <Link href={subItem.href} asChild>
+                         <SidebarMenuSubButton isActive={pathname === subItem.href}>
                            {/* Sub-item icons can be simpler or omitted if not distinct enough */}
                            <span>{subItem.label}</span>
-                           </a>
                          </SidebarMenuSubButton>
                        </Link>
                      </SidebarMenuSubItem>
@@ -143,11 +141,9 @@ function NavigationMenu({ items }: { items: NavItem[] }) {
             </>
           ) : (
             <Link href={item.href}>
-              <SidebarMenuButton asChild isActive={pathname === item.href} tooltip={open ? undefined : item.label}>
-                <a>
+              <SidebarMenuButton isActive={pathname === item.href} tooltip={open ? undefined : item.label}>
                 <item.icon />
                 <span>{item.label}</span>
-                </a>
               </SidebarMenuButton>
             </Link>
           )}
