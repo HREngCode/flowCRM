@@ -128,7 +128,7 @@ function NavigationMenu({ items }: { items: NavItem[] }) {
                 <SidebarMenuSub>
                   {item.subItems.map(subItem => (
                      <SidebarMenuSubItem key={subItem.label}>
-                       <Link href={subItem.href} asChild>
+                       <Link href={subItem.href}>
                          <SidebarMenuSubButton isActive={pathname === subItem.href}>
                            {/* Sub-item icons can be simpler or omitted if not distinct enough */}
                            <span>{subItem.label}</span>
